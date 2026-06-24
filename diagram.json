@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "author": "Project Sentinel Developer",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": -127.8, "left": -362, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp32", "top": 144, "left": -283.16, "attrs": {} },
+    { "type": "board-mfrc522", "id": "rfid", "top": -420, "left": 180, "attrs": {} },
+    {
+      "type": "wokwi-servo",
+      "id": "gate_servo",
+      "top": -452.2,
+      "left": -391.8,
+      "rotate": 270,
+      "attrs": {}
+    },
+    { "type": "wokwi-buzzer", "id": "alarm_buzzer", "top": 261.6, "left": 184.2, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -340, "left": 400, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "flame_led",
+      "top": 240,
+      "left": -480,
+      "attrs": { "color": "black", "label": "Flame IR" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_rain",
+      "top": 363.5,
+      "left": -480.2,
+      "attrs": { "label": "Rain Sensor" }
+    },
+    { "type": "wokwi-gas-sensor", "id": "mq_gas", "top": -275.7, "left": -540.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp32:VIN", "bb1:tp.2", "red", [ "v0" ] ],
+    [ "esp32:3V3", "bb1:bp.2", "red", [ "v0" ] ],
+    [ "esp32:GND.1", "bb1:tn.2", "black", [ "h-147.01", "v-391.3" ] ],
+    [ "bb1:tn.50", "bb1:bn.50", "black", [ "v0" ] ],
+    [ "bb1:bp.40", "rfid:3.3V", "red", [ "v0" ] ],
+    [ "bb1:bn.40", "rfid:GND", "black", [ "h-41.6", "v-407.25" ] ],
+    [ "esp32:5", "rfid:SDA", "orange", [ "h92.84", "v-634.15" ] ],
+    [ "esp32:18", "rfid:SCK", "yellow", [ "h121.64", "v-614.95" ] ],
+    [ "esp32:23", "rfid:MOSI", "green", [ "h169.64", "v-538.15" ] ],
+    [ "esp32:19", "rfid:MISO", "blue", [ "h236.84", "v-586.15" ] ],
+    [ "esp32:22", "rfid:RST", "gray", [ "h208.04", "v-509.35" ] ],
+    [ "bb1:tp.5", "gate_servo:VCC", "red", [ "v0" ] ],
+    [ "bb1:tn.5", "gate_servo:GND", "black", [ "v-163.3", "h-39.2" ] ],
+    [ "esp32:27", "gate_servo:PWM", "white", [ "h-252.61", "v-591.2", "h230.2" ] ],
+    [ "bb1:bp.48", "dht:VCC", "green", [ "v-250.5", "h193.4" ] ],
+    [ "bb1:bn.48", "dht:GND", "brown", [ "h8.8", "v-193.3", "h213.4" ] ],
+    [ "esp32:4", "dht:SDA", "purple", [ "h19.2", "v-447.2", "h587.7" ] ],
+    [ "bb1:tp.15", "mq_gas:VCC", "red", [ "v0" ] ],
+    [ "bb1:tn.15", "mq_gas:GND", "black", [ "h8.8", "v-133.7" ] ],
+    [ "esp32:34", "mq_gas:AOUT", "blue", [ "h-57.45", "v-470.4" ] ],
+    [ "bb1:tn.3", "flame_led:C", "black", [ "v20.9", "h-99.2", "v403.2", "h-86.4", "v-44.4" ] ],
+    [ "esp32:35", "flame_led:A", "cyan", [ "h-99.01", "v119.2", "h-80.6" ] ],
+    [ "bb1:tp.8", "pot_rain:VCC", "red", [ "h92.8", "v674.1", "h-296.6" ] ],
+    [ "bb1:tn.8", "pot_rain:GND", "blue", [ "h131.2", "v616.1", "h-355" ] ],
+    [ "esp32:32", "pot_rain:SIG", "blue", [ "h-89.41", "v272.8", "h-76.2" ] ],
+    [ "bb1:bn.10", "alarm_buzzer:2", "black", [ "h76", "v307.7", "h365.2" ] ],
+    [ "esp32:25", "alarm_buzzer:1", "purple", [ "h-60.61", "v119.2", "h547.2" ] ],
+    [ "esp32:5V", "bb1:tp.1", "red", [ "h0" ] ],
+    [ "gate_servo:V+", "bb1:tp.4", "red", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
